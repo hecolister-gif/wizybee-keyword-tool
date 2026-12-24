@@ -172,6 +172,30 @@ nav{flex-wrap:wrap;gap:2px 14px}
     <button class="tab" role="tab" data-tab="title" aria-selected="false">✍️ Titles</button>
     <button class="tab" role="tab" data-tab="hash" aria-selected="false">#️⃣ Hashtags</button>
     <button class="tab" role="tab" data-tab="domain" aria-selected="false">🌐 Domains</button>
+    <button class="tab" role="tab" data-tab="visit" aria-selected="false">👥 Visitors</button>
+  </div>
+
+  <!-- Tab 6: visitor estimator -->
+  <div class="panel hidden" id="p-visit" role="tabpanel">
+    <div class="card">
+      <h2 class="h2">Visitor Estimator</h2>
+      <p class="mut">Get monthly searches for your keyword from Google Keyword Planner, then type them here. If it shows a range such as 1K–10K, enter 1000 and 10000.</p>
+      <form id="visitForm">
+        <div class="grid2">
+          <div><label for="vLow">Monthly searches</label><input class="field" id="vLow" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 1000" required></div>
+          <div><label for="vHigh">Top of range (optional)</label><input class="field" id="vHigh" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 10000"></div>
+          <div><label for="vPos">Your Google position</label>
+            <select class="field" id="vPos">
+              <option value="28">1st</option><option value="15">2nd</option><option value="10">3rd</option><option value="7">4th</option>
+              <option value="5">5th</option><option value="2.5">6th to 10th</option><option value="0.5">Page 2 or lower</option>
+            </select></div>
+          <div><label for="vCtr">Click rate % (you can edit)</label><input class="field" id="vCtr" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="28" required></div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:12px">Estimate Visitors</button>
+      </form>
+      <div class="rates" id="visitOut" aria-live="polite"></div>
+      <p class="mut" style="margin-top:12px">This is an estimate, not a promise. The click rates are rough assumptions, and real results vary with the keyword, ads on the page and your title. If you have your own click rate in Google Search Console, use that.</p>
+    </div>
   </div>
 
   <!-- Tab 1: keywords -->
@@ -631,6 +655,22 @@ document.querySelectorAll('form[data-tool]').forEach(f => f.onsubmit = e => {
   const k = clean(f.querySelector('input').value);
   k ? tools[f.dataset.tool](k) : toast('Enter a keyword first');
 });
+
+/* ---------- Visitor estimator ---------- */
+$('#vPos').onchange = e => { $('#vCtr').value = e.target.value; $('#visitOut').textContent = ''; };
+$('#visitForm').onsubmit = e => {
+  e.preventDefault();
+  const a = Number($('#vLow').value), b = $('#vHigh').value === '' ? a : Number($('#vHigh').value);
+  const rate = Number($('#vCtr').value) / 100;
+  const out = $('#visitOut'); out.textContent = '';
+  const fmt = n => n > 0 && n < 1 ? 'under 1' : Math.round(n).toLocaleString('en-NG');
+  [['Per month', 1], ['Per week', 12 / 52], ['Per day', 12 / 365]].forEach(([label, part]) => {
+    const low = fmt(Math.min(a, b) * rate * part), high = fmt(Math.max(a, b) * rate * part);
+    const box = el('div', 'card');
+    box.append(el('span', 'mut', label + ' (estimated visitors)'), el('b', '', low === high ? low : low + ' – ' + high));
+    out.appendChild(box);
+  });
+};
 
 /* ---------- Main form ---------- */
 $('#form').onsubmit = e => { e.preventDefault(); $('#seed').blur(); generate($('#seed').value); };
