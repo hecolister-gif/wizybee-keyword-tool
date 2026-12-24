@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WizyBee Keyword Tool - Free Keyword Generator Nigeria</title>
+<meta name="description" content="Free keyword generator for Nigerian bloggers, YouTubers and traders. Get 100+ Google and YouTube keyword ideas, titles, hashtags and domain names. No signup.">
+<meta name="keywords" content="free keyword generator Nigeria, keyword research tool, YouTube keyword tool, blog keyword ideas, hashtag generator, title generator">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="WizyBee Keyword Tool - Free Keyword Generator Nigeria">
+<meta property="og:description" content="Type one word, get 100+ keyword ideas. Free, no signup.">
+<meta property="og:type" content="website">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFC107'/%3E%3Ctext x='50' y='70' font-size='58' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%230a0a0a'%3EW%3C/text%3E%3C/svg%3E">
+<!-- PWA hint: the manifest is created by the script at the bottom of this file -->
+<link rel="manifest" id="manifest">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>if(window.tailwind){tailwind.config={corePlugins:{preflight:false}}}</script>
+<style>
+/* All core styling lives here, so the page still looks right if the Tailwind CDN is unreachable */
+:root{--bg:#0a0a0a;--card:#141414;--line:#292929;--y:#FFC107;--txt:#fff;--mut:#a3a3a3}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:where(h1,h2,h3,p){margin:0}
+:where(a){color:var(--y);text-decoration:none}
+:where(button,input,select){font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.hidden{display:none!important}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.95);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding-top:10px;padding-bottom:10px}
+.logo{font-weight:800;font-size:1.15rem;color:#fff}
+.logo span{color:var(--y)}
+nav{display:flex;gap:16px;font-size:.9rem}
+nav a{color:#ddd}
+nav a:hover{color:var(--y)}
+.ad{margin:16px auto;min-height:90px;border:1px dashed #333;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#666;font-size:.8rem}
+.hero{text-align:center;padding:28px 0 10px}
+.h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.h1 em{font-style:normal;color:var(--y)}
+.sub{color:var(--mut);margin:12px auto 20px;max-width:560px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.field{width:100%;background:#0d0d0d;border:1px solid #383838;border-radius:12px;padding:13px 14px}
+.field:focus{border-color:var(--y)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;text-align:left}
+label{font-size:.75rem;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--y);color:#0a0a0a}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:wait}
+.ghost{background:transparent;border-color:#444;color:#fff}
+.sm{padding:6px 12px;font-size:.8rem;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero .row .btn{flex:1 1 160px}
+.chip{background:#1d1d1d;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.82rem;cursor:pointer}
+.chip:hover{border-color:var(--y)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:24px 0 14px;padding-bottom:6px}
+.tab{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:.88rem}
+.tab[aria-selected="true"]{background:var(--y);color:#0a0a0a;border-color:var(--y)}
+.h2{font-size:1.4rem;font-weight:800;margin-bottom:12px}
+.h3{font-size:1rem;font-weight:700}
+.mut{color:var(--mut);font-size:.85rem}
+.loader{text-align:center;padding:28px 0}
+.spin{width:42px;height:42px;margin:0 auto 12px;border:4px solid #2a2a2a;border-top-color:var(--y);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar{height:6px;background:#222;border-radius:9px;overflow:hidden;max-width:320px;margin:10px auto 0}
+.bar i{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;color:var(--mut);font-size:.72rem;text-transform:uppercase;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid #222;vertical-align:middle}
+.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.g{background:#10351f;color:#5ee08f}.a{background:#3a2d05;color:#ffd24d}.r{background:#3d1414;color:#ff8a8a}.b{background:#10263d;color:#7cc0ff}.n{background:#262626;color:#bbb}
+.list{list-style:none;padding:0;margin:12px 0 0}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #222;word-break:break-word}
+.list .row{flex-shrink:0}
+.score{font-size:3rem;font-weight:850;line-height:1}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700}
+details p{color:#ccc;margin-top:8px;font-size:.92rem}
+section.block{padding-top:36px;scroll-margin-top:60px}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.rates b{display:block;font-size:1.35rem;color:var(--y)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:20px 0 30px;text-align:center;color:var(--mut);font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--y);color:#000;font-weight:700;border-radius:99px;padding:8px 18px;z-index:50;white-space:nowrap}
+/* Table becomes stacked cards on phones */
+@media(max-width:640px){
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr{border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  td{border:0;padding:0}
+  td:first-child{flex:0 0 100%;font-weight:600;word-break:break-word}
+  td:last-child{margin-left:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home">🐝 WizyBee <span>Tools</span></a>
+    <nav aria-label="Main menu">
+      <a href="#home">Keyword Tool</a>
+      <a href="#naira">Naira Rate</a>
+      <a href="#blog">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- AdSense Ad Here -->
+  <div class="ad">Advertisement</div>
+
+  <section class="hero" id="home">
+    <h1 class="h1">Find Keywords That Rank on <em>Google &amp; YouTube</em></h1>
+    <p class="sub">Free keyword ideas for Nigerian bloggers, YouTubers and traders. No signup, no payment.</p>
+    <form class="card max-w-2xl mx-auto" id="form">
+      <input class="field" id="seed" type="search" maxlength="80" autocomplete="off" placeholder="Enter a seed keyword e.g. dollar to naira" aria-label="Seed keyword">
+      <div class="grid2">
+        <div><label for="country">Country</label>
+          <select class="field" id="country">
+            <option value="ng">Nigeria</option><option value="us">USA</option><option value="gb">UK</option>
+            <option value="gh">Ghana</option><option value="ke">Kenya</option><option value="in">India</option>
+          </select></div>
+        <div><label for="platform">Platform</label>
+          <select class="field" id="platform">
+            <option value="google">Google</option><option value="youtube">YouTube</option>
+            <option value="tiktok">TikTok</option><option value="amazon">Amazon</option>
+          </select></div>
+      </div>
+      <p class="mut hidden" id="platformNote" style="margin-top:8px;text-align:left"></p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="go" type="submit">Generate Keywords</button>
+        <button class="btn ghost" id="lucky" type="button">I Feel Lucky 🎲</button>
+      </div>
+    </form>
+    <div class="row" id="history" style="justify-content:center;margin-top:12px"></div>
+  </section>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-tab="kw" aria-selected="true">🔑 Keywords</button>
+    <button class="tab" role="tab" data-tab="diff" aria-selected="false">📊 Difficulty</button>
+    <button class="tab" role="tab" data-tab="title" aria-selected="false">✍️ Titles</button>
+    <button class="tab" role="tab" data-tab="hash" aria-selected="false">#️⃣ Hashtags</button>
+    <button class="tab" role="tab" data-tab="domain" aria-selected="false">🌐 Domains</button>
+  </div>
+
+  <!-- Tab 1: keywords -->
+  <div class="panel" id="p-kw" role="tabpanel">
+    <div class="card" id="empty"><p class="mut">Type a seed keyword above and tap <b>Generate Keywords</b>. Your results show here.</p></div>
+    <div class="card loader hidden" id="loader" role="status">
+      <div class="spin"></div><p id="loadText">Collecting suggestions…</p><div class="bar"><i id="prog"></i></div>
+    </div>
+    <div class="card hidden" id="results">
+      <h2 class="h3" id="count" aria-live="polite"></h2>
+      <p class="mut" id="sourceNote"></p>
+      <input class="field" id="filter" type="search" placeholder="Filter keywords…" aria-label="Filter keywords" style="margin:12px 0">
+      <div class="row">
+        <button class="btn sm" id="copyAll" type="button">Copy All</button>
+        <button class="btn ghost sm" id="csv" type="button">Download CSV</button>
+        <button class="btn ghost sm" id="txt" type="button">Download TXT</button>
+      </div>
+      <table style="margin-top:10px">
+        <thead><tr><th>Keyword</th><th>Search Intent</th><th>Difficulty*</th><th>Trend*</th><th></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p class="mut" style="margin-top:10px">*Difficulty and Trend are quick estimates from the wording of each keyword. They are not measured search data. <b>LIVE</b> means the phrase came from a real autocomplete suggestion; <b>IDEA</b> means this tool built it, so check it before you use it.</p>
+    </div>
+  </div>
+
+  <!-- Tab 2: difficulty -->
+  <div class="panel hidden" id="p-diff" role="tabpanel">
+    <div class="card">
+      <h2 class="h2">Keyword Difficulty Checker</h2>
+      <form class="row" data-tool="diff"><input class="field" placeholder="e.g. how to buy usdt in Nigeria" aria-label="Keyword to check"><button class="btn">Check</button></form>
+      <div id="diffOut" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <!-- Tab 3: titles -->
+  <div class="panel hidden" id="p-title" role="tabpanel">
+    <div class="card">
+      <h2 class="h2">Title Generator</h2>
+      <form class="row" data-tool="title"><input class="field" placeholder="Enter a keyword" aria-label="Keyword for titles"><button class="btn">Generate 10 Titles</button></form>
+      <ul class="list" id="titleOut"></ul>
+    </div>
+  </div>
+
+  <!-- Tab 4: hashtags -->
+  <div class="panel hidden" id="p-hash" role="tabpanel">
+    <div class="card">
+      <h2 class="h2">Hashtag Generator</h2>
+      <form class="row" data-tool="hash"><input class="field" placeholder="Enter a keyword" aria-label="Keyword for hashtags"><button class="btn">Generate Hashtags</button></form>
+      <div id="hashOut" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <!-- Tab 5: domains -->
+  <div class="panel hidden" id="p-domain" role="tabpanel">
+    <div class="card">
+      <h2 class="h2">Domain Name Ideas</h2>
+      <form class="row" data-tool="domain"><input class="field" placeholder="Enter a keyword" aria-label="Keyword for domains"><button class="btn">Get Ideas</button></form>
+      <p class="mut" style="margin-top:8px">These are ideas only. Tap Check to see whether a name is already registered.</p>
+      <ul class="list" id="domainOut"></ul>
+    </div>
+  </div>
+
+  <section class="block" id="naira">
+    <h2 class="h2">💵 Naira Rate</h2>
+    <div class="card">
+      <p class="mut" id="rateStatus">Loading rates…</p>
+      <div class="rates" id="rates"></div>
+      <p class="mut" style="margin-top:12px">These are daily reference rates, <b>not</b> parallel (black) market or bank selling prices. Confirm with your bank or dealer before you trade.
+      <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="blog">
+    <h2 class="h2">📝 Blog</h2>
+    <details><summary>How a new Nigerian blog can pick its first 10 keywords</summary>
+      <p>Start with long phrases of four or more words, because they are more specific. Search each one on Google. If page one shows forums, weak posts or old articles, you have a better chance than against big news sites and banks. Write one useful post per topic and group similar phrases together.</p></details>
+    <details><summary>YouTube keywords: what to put in your title</summary>
+      <p>Choose a phrase from the YouTube suggestions, put it near the start of your title, and say it in the first few seconds of the video. Then make the video answer that exact question. A title that promises more than the video gives will lose viewers quickly.</p></details>
+    <details><summary>Keyword ideas for traders and online sellers</summary>
+      <p>Buyers often search with words like price, buy, near me, delivery and a city name such as Lagos, Abuja or Port Harcourt. Use those phrases in your product names, WhatsApp catalogue and social captions.</p></details>
+  </section>
+
+  <section class="block" id="faq">
+    <h2 class="h2">❓ FAQ</h2>
+    <details><summary>What is keyword research?</summary><p>It is finding the words and questions people type into Google, YouTube and other platforms, so you can create content or listings that answer them.</p></details>
+    <details><summary>How do I use this tool?</summary><p>Type a short seed word such as "crypto" or "dollar rate", choose your country and platform, then tap Generate Keywords. Filter, copy or download the results. Use the other tabs for difficulty, titles, hashtags and domain ideas.</p></details>
+    <details><summary>Is it free?</summary><p>Yes. There is no signup and no payment.</p></details>
+    <details><summary>Are the difficulty and trend numbers exact?</summary><p>No. They are estimates based on wording. The tool has no access to search volume or competition data.</p></details>
+    <details><summary>What happens to what I type?</summary><p>To get suggestions, your keyword is sent to Google's suggestion service and Datamuse, and if needed through the AllOrigins proxy. Your last 5 searches are saved only in your own browser.</p></details>
+    <details><summary>Does it work offline?</summary><p>Once the page has loaded, yes. If the live services cannot be reached, it builds ideas from a list stored inside the page.</p></details>
+  </section>
+
+  <!-- AdSense Ad Here -->
+  <div class="ad">Advertisement</div>
+</main>
+
+<footer><div class="wrap">Built by Wizybee - Free Tools for Nigerians</div></footer>
+<div id="toast" class="hidden" role="status"></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is keyword research?","acceptedAnswer":{"@type":"Answer","text":"It is finding the words and questions people type into Google, YouTube and other platforms, so you can create content or listings that answer them."}},
+{"@type":"Question","name":"How do I use this tool?","acceptedAnswer":{"@type":"Answer","text":"Type a short seed word, choose your country and platform, then tap Generate Keywords. Filter, copy or download the results."}},
+{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no signup and no payment."}}
+]}
+</script>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const COUNTRY = {ng:'Nigeria',us:'USA',gb:'UK',gh:'Ghana',ke:'Kenya',in:'India'};
+const YEAR = new Date().getMonth() >= 10 ? new Date().getFullYear() + 1 : new Date().getFullYear();
+const LUCKY = ['crypto','dollar rate','make money online','jamb','waec result','solar panel','poultry farming','forex trading','remote jobs','scholarship','mini importation','phone price','affiliate marketing','jollof rice','data plan','pos business'];
+const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
+const QUESTIONS = ['who','what','when','where','why','how','can','is','best','cheap','near me'];
+const PREPS = ['for','with','without','near','in','to','vs'];
+
+/* ---------- Offline fallback ideas ({k} = seed, {c} = country, {y} = year) ---------- */
+const OFFLINE = [
+ '{k} today','{k} in {c}','{k} {y}','{k} price','{k} price in {c}','{k} rate today','{k} news','{k} news today','{k} meaning','{k} guide',
+ '{k} tutorial','{k} for beginners','{k} for students','{k} for women','{k} for small business','{k} for free','{k} with phone','{k} with small capital','{k} without money','{k} without experience',
+ '{k} without investment','{k} near me','{k} in Lagos','{k} in Abuja','{k} in Port Harcourt','{k} in Kano','{k} in Ibadan','{k} in 2 minutes','{k} to naira','{k} to make money',
+ '{k} vs','{k} alternative','{k} review','{k} pros and cons','{k} benefits','{k} risks','{k} problems','{k} scam','{k} legit or not','{k} requirements',
+ '{k} registration','{k} login','{k} app','{k} app download','{k} website','{k} pdf','{k} course','{k} training','{k} business','{k} business plan',
+ '{k} ideas','{k} tips','{k} examples','{k} strategy','{k} mistakes to avoid','{k} step by step','{k} explained','{k} basics','{k} calculator','{k} chart',
+ '{k} forecast','{k} update','{k} latest','{k} list','{k} types','{k} cost','{k} charges','{k} profit','{k} jobs','{k} salary',
+ 'what is {k}','what is {k} used for','what are the types of {k}','how does {k} work','how to start {k}','how to start {k} in {c}','how to learn {k}','how to make money with {k}','how to buy {k}','how to sell {k}',
+ 'how to use {k}','how to check {k}','how much is {k}','how much is {k} today','why is {k} important','why is {k} so popular','when is the best time for {k}','where to buy {k}','where to learn {k}','who can do {k}',
+ 'who needs {k}','can i make money from {k}','can i start {k} with no money','is {k} legal in {c}','is {k} profitable','is {k} safe','is {k} worth it','is {k} real','best {k}','best {k} in {c}',
+ 'best {k} for beginners','best {k} app','best {k} website','best time for {k}','cheap {k}','cheap {k} in {c}','cheapest way to get {k}','buy {k} online','free {k}','free {k} course',
+ 'top 10 {k}','{k} and how to avoid scams','{k} trends {y}','{k} opportunities in {c}','learn {k} online','{k} WhatsApp group','{k} YouTube channel','{k} for dummies'
+];
+
+/* ---------- Network ---------- */
+let jsonpId = 0;
+const ytWaiting = new Map();
+window.google = window.google || {}; window.google.ac = window.google.ac || {};
+window.google.ac.h = d => { const f = ytWaiting.get(String(d[0]).toLowerCase()); if (f) f(d); };
+
+function jsonp(url, query, ms = 3500) {
+  return new Promise((resolve, reject) => {
+    const name = '__wb' + (++jsonpId), s = document.createElement('script');
+    const key = query.toLowerCase();
+    let done = false;
+    const finish = (ok, val) => {
+      if (done) return; done = true; clearTimeout(t); s.remove(); ytWaiting.delete(key);
+      window[name] = () => {};
+      ok ? resolve(val) : reject(val);
+    };
+    const t = setTimeout(() => finish(false, 'timeout'), ms);
+    window[name] = d => finish(true, d);
+    ytWaiting.set(key, d => finish(true, d));
+    s.onerror = () => finish(false, 'error');
+    s.src = url + '&callback=' + name;
+    document.head.appendChild(s);
+  });
+}
+async function fetchJSON(url, ms = 5000) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw r.status; return await r.json(); }
+  finally { clearTimeout(t); }
+}
+function suggestURL(q, country, platform) {
+  const base = 'https://suggestqueries.google.com/complete/search?';
+  const p = `&hl=en&gl=${country}&q=${encodeURIComponent(q)}`;
+  if (platform === 'youtube' || platform === 'tiktok') return base + 'client=youtube&ds=yt' + p;
+  return base + 'client=firefox' + (platform === 'amazon' ? '&ds=sh' : '') + p;
+}
+const parseSuggest = d => (d && Array.isArray(d[1]) ? d[1] : []).map(x => Array.isArray(x) ? x[0] : x).filter(x => typeof x === 'string');
+async function suggest(q, country, platform, useProxy) {
+  const url = suggestURL(q, country, platform);
+  try { return parseSuggest(await jsonp(url, q)); }
+  catch (e) {
+    if (!useProxy) throw e;
+    // Proxy fallback. The firefox client returns plain JSON, which is easy to parse.
+    const plain = url.replace('client=youtube', 'client=firefox');
+    return parseSuggest(await fetchJSON('https://api.allorigins.win/raw?url=' + encodeURIComponent(plain)));
+  }
+}
+async function related(q) {
+  try { return (await fetchJSON('https://api.datamuse.com/words?max=20&ml=' + encodeURIComponent(q), 4000)).map(w => w.word); }
+  catch { return []; }
+}
+
+/* ---------- Scoring ---------- */
+const clean = s => String(s).toLowerCase().replace(/[<>"]/g, '').replace(/\s+/g, ' ').trim();
+const words = s => s.split(' ').filter(Boolean);
+function intent(k) {
+  if (/\b(buy|price|prices|order|shop|sale|download|register|registration|login|sign ?up|near me|cheap|cheapest|discount|coupon|deal|hire|send|convert)\b/.test(k)) return 'Transactional';
+  if (/\b(best|top|vs|versus|review|reviews|compare|alternative|alternatives|app|apps|platform|website|company|legit)\b/.test(k)) return 'Commercial';
+  return 'Informational';
+}
+const difficulty = k => words(k).length <= 2 ? 'Hard' : words(k).length === 3 ? 'Medium' : 'Easy';
+const trend = k => new RegExp(`\\b(${YEAR}|${YEAR - 1}|today|now|new|latest|news|update|ai|online)\\b`).test(k) ? 'Up' : 'Stable';
+
+/* ---------- Generator ---------- */
+let all = [], shown = [], limit = 150, lastSeed = '', busy = false;
+
+async function pool(items, size, fn) {
+  let i = 0;
+  await Promise.all(Array.from({length: size}, async () => { while (i < items.length) await fn(items[i++]); }));
+}
+
+async function generate(seedRaw) {
+  const seed = clean(seedRaw);
+  if (!seed) { toast('Type a seed keyword first'); $('#seed').focus(); return; }
+  if (busy) return;
+  busy = true; $('#go').disabled = $('#lucky').disabled = true;
+  const start = performance.now();
+  const country = $('#country').value, platform = $('#platform').value;
+  showTab('kw');
+  $('#empty').classList.add('hidden'); $('#results').classList.add('hidden'); $('#loader').classList.remove('hidden');
+  $('#prog').style.width = '0';
+  const found = new Map();
+  const add = (k, live) => { k = clean(k); if (k.length < 2) return; if (!found.has(k)) found.set(k, live); else if (live) found.set(k, true); };
+
+  try {
+    // Test the connection once, so we don't fire dozens of requests when offline
+    let online = navigator.onLine !== false;
+    if (online) {
+      try { (await suggest(seed, country, platform, true)).forEach(k => add(k, true)); }
+      catch { online = false; }
+    }
+    const relatedP = online ? related(seed) : Promise.resolve([]);
+    if (online) {
+      const queries = [
+        ...LETTERS.map(l => `${seed} ${l}`),
+        ...QUESTIONS.map(m => (m === 'near me' || m === 'cheap') ? `${seed} ${m}` : `${m} ${seed}`),
+        ...PREPS.map(p => `${seed} ${p}`)
+      ];
+      let done = 0, fails = 0;
+      $('#loadText').textContent = 'Collecting live suggestions…';
+      await pool(queries, 8, async q => {
+        if (fails < 8 && performance.now() - start < 15000) {
+          try { (await suggest(q, country, platform, false)).forEach(k => add(k, true)); fails = 0; }
+          catch { fails++; }
+        }
+        $('#prog').style.width = (++done / queries.length * 100) + '%';
+      });
+    }
+    (await relatedP).forEach(w => { add(`${w} ${COUNTRY[country]}`, false); add(`${seed} ${w}`, false); });
+
+    const liveCount = [...found.values()].filter(Boolean).length;
+    // Top up with built-in ideas so there are always 100+ results
+    OFFLINE.forEach(t => add(t.replaceAll('{k}', seed).replaceAll('{c}', COUNTRY[country]).replaceAll('{y}', YEAR), false));
+
+    all = [...found].map(([k, live]) => ({k, live, i: intent(k), d: difficulty(k), t: trend(k)}))
+                    .sort((a, b) => b.live - a.live);
+    lastSeed = seed; limit = 150;
+    $('#filter').value = '';
+    $('#count').textContent = `${all.length} keywords found in ${((performance.now() - start) / 1000).toFixed(1)}s`;
+    $('#sourceNote').textContent = liveCount
+      ? `${liveCount} live suggestions, ${all.length - liveCount} generated ideas.`
+      : 'Live suggestions could not be reached, so these are offline ideas built from your keyword.';
+    $('#results').classList.remove('hidden');
+    render(); saveHistory(seed);
+    document.querySelectorAll('form[data-tool] input').forEach(i => i.value = seed);
+    $('#results').scrollIntoView({behavior: 'smooth', block: 'start'});
+  } catch (e) {
+    console.error(e); toast('Something went wrong. Please try again.'); $('#empty').classList.remove('hidden');
+  } finally {
+    $('#loader').classList.add('hidden'); busy = false; $('#go').disabled = $('#lucky').disabled = false;
+  }
+}
+
+/* ---------- Rendering (textContent only, so suggestions can never inject HTML) ---------- */
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function button(label, cls, fn) { const b = el('button', 'btn sm ' + cls, label); b.type = 'button'; b.onclick = fn; return b; }
+function render() {
+  const f = clean($('#filter').value);
+  shown = f ? all.filter(r => r.k.includes(f)) : all;
+  const body = $('#tbody'); body.textContent = '';
+  const color = {Informational:'b', Commercial:'a', Transactional:'g', Easy:'g', Medium:'a', Hard:'r', Up:'g', Stable:'n'};
+  shown.slice(0, limit).forEach(r => {
+    const tr = el('tr'), first = el('td', '', r.k + ' ');
+    first.appendChild(el('span', 'tag ' + (r.live ? 'g' : 'n'), r.live ? 'LIVE' : 'IDEA'));
+    tr.appendChild(first);
+    [r.i, r.d, r.t].forEach((v, n) => { const td = el('td'); td.appendChild(el('span', 'tag ' + color[v], (n === 2 && v === 'Up' ? '↗ ' : '') + v)); tr.appendChild(td); });
+    const td = el('td'); td.appendChild(button('Copy', 'ghost', () => copy(r.k))); tr.appendChild(td);
+    body.appendChild(tr);
+  });
+  const more = shown.length - limit;
+  if (more > 0 || !shown.length) {
+    const tr = el('tr'), td = el('td'); td.colSpan = 5;
+    td.appendChild(more > 0 ? button(`Show ${more} more`, 'ghost', () => { limit = shown.length; render(); }) : el('span', 'mut', 'No keyword matches that filter.'));
+    tr.appendChild(td); body.appendChild(tr);
+  }
+}
+
+/* ---------- Copy / download ---------- */
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 1800); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const a = el('textarea'); a.value = text; document.body.appendChild(a); a.select();
+    const ok = document.execCommand('copy'); a.remove();
+    if (!ok) return toast('Copy failed');
+  }
+  toast('Copied ✓');
+}
+function download(name, content, type) {
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([content], {type})); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const slug = s => s.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'keywords';
+const csvCell = v => '"' + String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+// Copy All and downloads use the filtered list
+$('#copyAll').onclick = () => copy(shown.map(r => r.k).join('\n'));
+$('#txt').onclick = () => download(slug(lastSeed) + '.txt', shown.map(r => r.k).join('\n'), 'text/plain');
+$('#csv').onclick = () => download(slug(lastSeed) + '.csv', '\ufeff' + [['Keyword','Intent','Difficulty (est)','Trend (est)','Source'], ...shown.map(r => [r.k, r.i, r.d, r.t, r.live ? 'Live' : 'Idea'])].map(row => row.map(csvCell).join(',')).join('\r\n'), 'text/csv');
+$('#filter').oninput = () => { limit = 150; render(); };
+
+/* ---------- History ---------- */
+function getHistory() { try { const h = JSON.parse(localStorage.getItem('wb_history')); return Array.isArray(h) ? h.slice(0, 5) : []; } catch { return []; } }
+function saveHistory(s) { try { localStorage.setItem('wb_history', JSON.stringify([s, ...getHistory().filter(x => x !== s)].slice(0, 5))); } catch {} drawHistory(); }
+function drawHistory() {
+  const box = $('#history'), h = getHistory(); box.textContent = '';
+  if (!h.length) return;
+  box.appendChild(el('span', 'mut', 'Recent:'));
+  h.forEach(s => { const b = el('button', 'chip', s); b.type = 'button'; b.onclick = () => { $('#seed').value = s; generate(s); }; box.appendChild(b); });
+}
+
+/* ---------- Tabs ---------- */
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.id !== 'p-' + id));
+}
+$('#tabs').onclick = e => { const t = e.target.closest('.tab'); if (t) showTab(t.dataset.tab); };
+
+/* ---------- Extra tools ---------- */
+const cap = s => s.replace(/\b\w/g, c => c.toUpperCase());
+function listItem(ul, text, extra) {
+  const li = el('li'), row = el('div', 'row');
+  row.appendChild(button('Copy', 'ghost', () => copy(text)));
+  if (extra) row.appendChild(extra);
+  li.append(el('span', '', text), row); ul.appendChild(li);
+}
+const tools = {
+  diff(k) {
+    const n = words(k).length, factors = [];
+    let score = n === 1 ? 80 : n === 2 ? 65 : n === 3 ? 48 : n === 4 ? 35 : 25;
+    factors.push(`${n} word${n > 1 ? 's' : ''}: base score ${score}`);
+    const hard = k.match(/\b(crypto|bitcoin|forex|loan|loans|insurance|bank|money|price|best|buy|dollar|news|betting|phone|jobs|visa|scholarship)\b/g);
+    if (hard) { const p = Math.min(20, hard.length * 8); score += p; factors.push(`Competitive words (${hard.join(', ')}): +${p}`); }
+    if (/\b(how|why|what|where|can|is|for|without|near)\b/.test(k)) { score -= 10; factors.push('Question or long-tail wording: -10'); }
+    if (/\b(nigeria|lagos|abuja|kano|ibadan|port harcourt|ghana|kenya)\b/.test(k)) { score -= 10; factors.push('Local targeting: -10'); }
+    score = Math.max(5, Math.min(95, score));
+    const [label, c] = score >= 65 ? ['Hard', 'r'] : score >= 40 ? ['Medium', 'a'] : ['Easy', 'g'];
+    const out = $('#diffOut'); out.textContent = '';
+    const s = el('div', 'score', score + '/100 '); s.appendChild(el('span', 'tag ' + c, label));
+    const ul = el('ul', 'mut'); factors.forEach(f => ul.appendChild(el('li', '', f)));
+    const a = el('a', '', 'See who ranks on Google now →'); a.href = 'https://www.google.com/search?q=' + encodeURIComponent(k); a.target = '_blank'; a.rel = 'noopener';
+    out.append(s, ul, el('p', 'mut', 'This is an estimate from wording only. Check the first page of results before you decide.'), a);
+  },
+  title(k) {
+    const K = cap(k), ul = $('#titleOut'); ul.textContent = '';
+    [`${K}: The Complete Beginner's Guide (${YEAR})`, `7 Things to Know About ${K} Before You Start`, `${K} Explained in Simple Terms`,
+     `10 ${K} Mistakes to Avoid`, `${K} in Nigeria: What You Need to Know in ${YEAR}`, `The Truth About ${K} Nobody Tells Beginners`,
+     `${K}: Pros, Cons and Is It Worth It?`, `A Step-by-Step ${K} Guide for Nigerians`, `${K} FAQs: Your Top Questions Answered`, `How to Get Started With ${K} on a Small Budget`
+    ].forEach(t => listItem(ul, t));
+  },
+  hash(k) {
+    const w = words(k.replace(/[^\p{L}\p{N} ]/gu, ' ')), j = w.join(''), C = w.map(cap).join('');
+    if (!j) return toast('Use letters or numbers');
+    const tags = [...new Set([C, ...w.filter(x => x.length > 2), j + 'nigeria', j + 'naija', j + 'tips', j + YEAR, j + 'business', j + 'forbeginners', j + 'guide', j + 'lagos', j + 'abuja', j + 'tutorial', j + 'news', j + 'community',
+      'nigeria', 'naija', 'lagos', 'naijacreators', 'nigeriantiktok', 'explorepage', 'fyp', 'viral', 'trending', 'smallbusiness'])].map(t => '#' + t);
+    const out = $('#hashOut'); out.textContent = '';
+    const box = el('div', 'row'); tags.forEach(t => { const b = el('button', 'chip', t); b.type = 'button'; b.onclick = () => copy(t); box.appendChild(b); });
+    out.append(box, el('p', 'mut', 'Tip: choose the 3 to 5 that match your post best. Tap one to copy it.'), button('Copy all hashtags', '', () => copy(tags.join(' '))));
+  },
+  domain(k) {
+    const b = k.replace(/[^a-z0-9 ]/g, '').trim(), j = b.replace(/ +/g, ''), h = b.replace(/ +/g, '-');
+    const ul = $('#domainOut'); ul.textContent = '';
+    if (!j) return toast('Use English letters or numbers');
+    const names = [...new Set([j + '.com', j + '.com.ng', j + '.ng', h + '.com', j + 'hub.com', j + 'naija.com', j + 'ng.com', 'get' + j + '.com', 'my' + j + '.com', j + 'guide.com', j + 'spot.ng', 'the' + j + 'blog.com', j + 'pro.co', j + 'online.com.ng'])]
+      .filter(n => n.split('.')[0].length <= 63);
+    names.forEach(n => { const a = el('a', 'btn sm', 'Check'); a.href = 'https://who.is/whois/' + encodeURIComponent(n); a.target = '_blank'; a.rel = 'noopener'; listItem(ul, n, a); });
+  }
+};
+document.querySelectorAll('form[data-tool]').forEach(f => f.onsubmit = e => {
+  e.preventDefault();
+  const k = clean(f.querySelector('input').value);
+  k ? tools[f.dataset.tool](k) : toast('Enter a keyword first');
+});
+
+/* ---------- Main form ---------- */
+$('#form').onsubmit = e => { e.preventDefault(); $('#seed').blur(); generate($('#seed').value); };
+$('#lucky').onclick = () => { const s = LUCKY[Math.floor(Math.random() * LUCKY.length)]; $('#seed').value = s; generate(s); };
+$('#platform').onchange = e => {
+  const note = {tiktok: 'TikTok has no free suggestion service, so YouTube video searches are used as the closest match.',
+                amazon: 'Amazon blocks direct requests, so Google Shopping suggestions are used as the closest match.'}[e.target.value];
+  $('#platformNote').textContent = note || ''; $('#platformNote').classList.toggle('hidden', !note);
+};
+
+/* ---------- Naira rate ---------- */
+async function loadRates() {
+  const draw = (d, cached) => {
+    const box = $('#rates'); box.textContent = '';
+    [['USD','US Dollar'],['GBP','British Pound'],['EUR','Euro'],['CAD','Canadian Dollar'],['GHS','Ghana Cedi'],['CNY','Chinese Yuan']].forEach(([c, name]) => {
+      if (!d.rates[c]) return;
+      const div = el('div', 'card'); div.append(el('span', 'mut', `1 ${c} (${name})`), el('b', '', '₦' + (d.rates.NGN / d.rates[c]).toLocaleString('en-NG', {maximumFractionDigits: 2})));
+      box.appendChild(div);
+    });
+    $('#rateStatus').textContent = (cached ? 'Saved rates (you appear to be offline). ' : '') + 'Last updated: ' + new Date(d.time_last_update_unix * 1000).toLocaleDateString('en-NG', {dateStyle: 'medium'});
+  };
+  try {
+    const d = await fetchJSON('https://open.er-api.com/v6/latest/USD', 7000);
+    if (!d.rates || !d.rates.NGN) throw 0;
+    draw(d); try { localStorage.setItem('wb_rates', JSON.stringify(d)); } catch {}
+  } catch {
+    try { draw(JSON.parse(localStorage.getItem('wb_rates')), true); }
+    catch { $('#rateStatus').textContent = 'Rates are unavailable right now. Connect to the internet and reload.'; }
+  }
+}
+
+/* ---------- PWA manifest hint ---------- */
+try {
+  const icon = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='#FFC107'/><text x='256' y='350' font-size='290' font-family='Arial' font-weight='bold' text-anchor='middle' fill='#0a0a0a'>W</text></svg>");
+  if (location.protocol.startsWith('http')) {
+    const here = location.href.split('#')[0];
+    $('#manifest').href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify({
+      name: 'WizyBee Keyword Tool', short_name: 'WizyBee', start_url: here, display: 'standalone',
+      background_color: '#0a0a0a', theme_color: '#0a0a0a', icons: [{src: icon, sizes: 'any', type: 'image/svg+xml'}]
+    }));
+  }
+} catch {}
+
+drawHistory();
+loadRates();
+})();
+</script>
+</body>
+</html>
