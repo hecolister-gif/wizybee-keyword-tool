@@ -263,21 +263,72 @@ const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
 const QUESTIONS = ['who','what','when','where','why','how','can','is','best','cheap','near me'];
 const PREPS = ['for','with','without','near','in','to','vs'];
 
-/* ---------- Offline fallback ideas ({k} = seed, {c} = country, {y} = year) ---------- */
-const OFFLINE = [
- '{k} today','{k} in {c}','{k} {y}','{k} price','{k} price in {c}','{k} rate today','{k} news','{k} news today','{k} meaning','{k} guide',
- '{k} tutorial','{k} for beginners','{k} for students','{k} for women','{k} for small business','{k} for free','{k} with phone','{k} with small capital','{k} without money','{k} without experience',
- '{k} without investment','{k} near me','{k} in Lagos','{k} in Abuja','{k} in Port Harcourt','{k} in Kano','{k} in Ibadan','{k} in 2 minutes','{k} to naira','{k} to make money',
- '{k} vs','{k} alternative','{k} review','{k} pros and cons','{k} benefits','{k} risks','{k} problems','{k} scam','{k} legit or not','{k} requirements',
- '{k} registration','{k} login','{k} app','{k} app download','{k} website','{k} pdf','{k} course','{k} training','{k} business','{k} business plan',
- '{k} ideas','{k} tips','{k} examples','{k} strategy','{k} mistakes to avoid','{k} step by step','{k} explained','{k} basics','{k} calculator','{k} chart',
- '{k} forecast','{k} update','{k} latest','{k} list','{k} types','{k} cost','{k} charges','{k} profit','{k} jobs','{k} salary',
- 'what is {k}','what is {k} used for','what are the types of {k}','how does {k} work','how to start {k}','how to start {k} in {c}','how to learn {k}','how to make money with {k}','how to buy {k}','how to sell {k}',
- 'how to use {k}','how to check {k}','how much is {k}','how much is {k} today','why is {k} important','why is {k} so popular','when is the best time for {k}','where to buy {k}','where to learn {k}','who can do {k}',
- 'who needs {k}','can i make money from {k}','can i start {k} with no money','is {k} legal in {c}','is {k} profitable','is {k} safe','is {k} worth it','is {k} real','best {k}','best {k} in {c}',
- 'best {k} for beginners','best {k} app','best {k} website','best time for {k}','cheap {k}','cheap {k} in {c}','cheapest way to get {k}','buy {k} online','free {k}','free {k} course',
- 'top 10 {k}','{k} and how to avoid scams','{k} trends {y}','{k} opportunities in {c}','learn {k} online','{k} WhatsApp group','{k} YouTube channel','{k} for dummies'
-];
+/* ---------- Generated ideas: only real search patterns ({k} = seed) ---------- */
+// Suffixes that read naturally after almost any topic
+const COMMON = ['for beginners','for students','step by step','tutorial','guide','course','tips','explained','review','legit or not','scam','benefits','risks','requirements','pros and cons','alternative','price','cost','near me','today','this week'];
+// Extra suffixes and questions, chosen by the kind of seed
+const KINDS = {
+  activity: {
+    after: ['for small business','with phone','without money','with small capital','mistakes to avoid'],
+    ask: ['how to start {k}','how to learn {k}','how to start {k} with small capital','how to start {k} without money','how does {k} work','what is {k}','what do i need to start {k}','why do people fail at {k}','why is {k} important','when is the best time to start {k}',
+          'where can i learn {k}','where to start {k}','who can do {k}','can i start {k} with small capital','can i start {k} without money','can i do {k} with my phone','can students do {k}','is {k} profitable','is {k} legal','is {k} safe',
+          'is {k} worth it','does {k} really work','does {k} make money','should i start {k}','should a beginner try {k}']
+  },
+  money: {   // rates and prices: "how to start dollar rate" makes no sense
+    after: ['today','this week','chart','history','update','forecast','calculator','news','explained','near me'],
+    ask: ['what is {k}','what is the {k} today','what affects {k}','how to check {k}','how to calculate {k}','how much is {k}','why is {k} changing','why is {k} going up','why is {k} going down','when will {k} change',
+          'where to check {k}','who sets {k}','can {k} go down','can {k} go up','is {k} going up','is {k} going down','does {k} change daily','should i wait for {k} to drop']
+  },
+  action: {  // seeds that start with a verb, like "make money online"
+    after: ['for beginners','for students','step by step','tutorial','guide','course','tips','legit or not','requirements','with phone','without money','with small capital','mistakes to avoid','today'],
+    ask: ['how to {k}','how to {k} step by step','how to {k} with phone','how to {k} without money','how can i {k}','where can i {k}','where to learn how to {k}','can i {k} with my phone','can i {k} without money','can students {k}',
+          'is it safe to {k}','is it legal to {k}','what do i need to {k}','should i {k}']
+  },
+  general: {
+    after: ['for small business','with phone','without money','with small capital','mistakes to avoid'],
+    ask: ['what is {k}','what is {k} used for','how does {k} work','how to use {k}','how to get {k}','how to learn about {k}','why is {k} important','why is {k} popular','when to use {k}','where to get {k}',
+          'where to learn about {k}','who needs {k}','can i get {k} online','is {k} safe','is {k} worth it','is {k} real','does {k} work','should i try {k}']
+  }
+};
+const PLACE_RE = /\b(nigeria|lagos|abuja|kano|ibadan|port harcourt|usa|america|uk|london|ghana|accra|kenya|nairobi|india|near me)\b/;
+const TIME_RE = /\b(today|this week|this month|20\d\d)\b/;
+const ASKS_RE = /^(how|what|why|when|where|who|can|is|are|does|do|should)\b/;
+
+function kindOf(seed) {
+  if (/^(make|sell|buy|earn|start|learn|get|send|receive|open|trade|invest)\b/.test(seed)) return 'action';
+  if (/\b(rate|rates|price|prices|cost|exchange|to naira)\b/.test(seed)) return 'money';
+  if (/\b(trading|farming|business|marketing|importation|selling|buying|baking|mining|betting|freelancing|blogging|dropshipping|printing|making|rearing|investing|coding|tailoring|fishing)\b/.test(seed)) return 'activity';
+  return 'general';
+}
+
+function ideas(seed, countryCode) {
+  const out = [], seedWords = new Set(words(seed));
+  // Skip a pattern that would repeat the seed ("price price", "best best")
+  const repeats = extra => words(extra).some(w => w.length > 3 && seedWords.has(w));
+  const after = x => { if (!repeats(x)) out.push(`${seed} ${x}`); };
+  // "poultry farming usa" reads as "poultry farming in usa" inside a question
+  const topic = seed.replace(/^(best|cheap|cheapest) /, '').replace(/(?<! in) (nigeria|lagos|abuja|kano|usa|uk|ghana|kenya|india)$/, ' in $1');
+  const hasPlace = PLACE_RE.test(seed), hasTime = TIME_RE.test(seed), isQuestion = ASKS_RE.test(seed);
+  const type = kindOf(seed), kind = KINDS[type];
+
+  if (!hasTime) { const y = new Date().getFullYear(); [String(y), String(y + 1)].forEach(after); }
+  if (!hasPlace) {
+    const home = 'in ' + COUNTRY[countryCode].toLowerCase();
+    const cities = countryCode === 'ng' ? ['in lagos','in abuja','in kano','in port harcourt','in ibadan'] : [];
+    [...new Set([home, 'in nigeria', ...cities, 'in usa'])].forEach(after);
+  }
+  // A seed that is already a question gets only endings that still read well
+  if (isQuestion) { ['for beginners','for students','step by step','with phone','without money'].forEach(after); return out; }
+
+  const endings = type === 'money' || type === 'action' ? kind.after : [...COMMON, ...kind.after];
+  endings.forEach(x => {
+    if ((hasTime && TIME_RE.test(x)) || (hasPlace && x === 'near me')) return;
+    after(x);
+  });
+  if ((type === 'general' || type === 'activity') && !/^(best|top|cheap|cheapest)\b/.test(seed)) out.push(`best ${seed}`, `top 10 ${seed}`, `cheapest ${seed}`);
+  kind.ask.forEach(t => { if (!repeats(t.replace('{k}', ''))) out.push(t.replace('{k}', topic)); });
+  return out;
+}
 
 /* ---------- Network ---------- */
 let jsonpId = 0;
@@ -325,11 +376,6 @@ async function suggest(q, country, platform, useProxy) {
     return parseSuggest(await fetchJSON('https://api.allorigins.win/raw?url=' + encodeURIComponent(plain)));
   }
 }
-async function related(q) {
-  try { return (await fetchJSON('https://api.datamuse.com/words?max=20&ml=' + encodeURIComponent(q), 4000)).map(w => w.word); }
-  catch { return []; }
-}
-
 /* ---------- Scoring ---------- */
 const clean = s => String(s).toLowerCase().replace(/[<>"]/g, '').replace(/\s+/g, ' ').trim();
 const words = s => s.split(' ').filter(Boolean);
@@ -369,7 +415,6 @@ async function generate(seedRaw) {
       try { (await suggest(seed, country, platform, true)).forEach(k => add(k, true)); }
       catch { online = false; }
     }
-    const relatedP = online ? related(seed) : Promise.resolve([]);
     if (online) {
       const queries = [
         ...LETTERS.map(l => `${seed} ${l}`),
@@ -386,11 +431,9 @@ async function generate(seedRaw) {
         $('#prog').style.width = (++done / queries.length * 100) + '%';
       });
     }
-    (await relatedP).forEach(w => { add(`${w} ${COUNTRY[country]}`, false); add(`${seed} ${w}`, false); });
-
     const liveCount = [...found.values()].filter(Boolean).length;
-    // Top up with built-in ideas so there are always 100+ results
-    OFFLINE.forEach(t => add(t.replaceAll('{k}', seed).replaceAll('{c}', COUNTRY[country]).replaceAll('{y}', YEAR), false));
+    // Add ideas built only from real search patterns
+    ideas(seed, country).forEach(k => add(k, false));
 
     all = [...found].map(([k, live]) => ({k, live, i: intent(k), d: difficulty(k), t: trend(k)}))
                     .sort((a, b) => b.live - a.live);
