@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Word Counter Online - Count Words &amp; Characters | WizyBee Tools</title>
+<meta name="description" content="Free online word counter. Count words, characters, sentences and paragraphs as you type, with reading and speaking time. No signup.">
+<meta name="keywords" content="word counter, word counter online free, how many words, character counter nigeria">
+<meta name="author" content="Biodun Yusuf">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://hecolister-gif.github.io/wizybee-keyword-tool/word-counter.html">
+<meta property="og:title" content="Free Word Counter Online - Count Words &amp; Characters | WizyBee Tools">
+<meta property="og:description" content="Free online word counter. Count words, characters, sentences and paragraphs as you type, with reading and speaking time. No signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hecolister-gif.github.io/wizybee-keyword-tool/word-counter.html">
+<meta property="og:image" content="https://hecolister-gif.github.io/wizybee-keyword-tool/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFC107'/%3E%3Ctext x='50' y='70' font-size='58' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%230a0a0a'%3EW%3C/text%3E%3C/svg%3E">
+<!-- AdSense loader: add your publisher ID, then remove these comment marks
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR-ADSENSE-ID-HERE" crossorigin="anonymous"></script>
+-->
+<style>
+/* All core styling lives here, so the page still looks right if the Tailwind CDN is unreachable */
+:root{--bg:#0a0a0a;--card:#141414;--line:#292929;--y:#FFC107;--txt:#fff;--mut:#a3a3a3}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:where(h1,h2,h3,p){margin:0}
+:where(a){color:var(--y);text-decoration:none}
+:where(button,input,select){font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.hidden{display:none!important}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.95);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding-top:10px;padding-bottom:10px}
+.logo{font-weight:800;font-size:1.15rem;color:#fff}
+.logo span{color:var(--y)}
+nav{display:flex;gap:16px;font-size:.9rem}
+nav a{color:#ddd}
+nav a:hover{color:var(--y)}
+.ad{margin:16px auto;min-height:90px;border:1px dashed #333;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#666;font-size:.8rem}
+.hero{text-align:center;padding:28px 0 10px}
+.h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.h1 em{font-style:normal;color:var(--y)}
+.sub{color:var(--mut);margin:12px auto 20px;max-width:560px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.field{width:100%;background:#0d0d0d;border:1px solid #383838;border-radius:12px;padding:13px 14px}
+.field:focus{border-color:var(--y)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;text-align:left}
+label{font-size:.75rem;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--y);color:#0a0a0a}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:wait}
+.ghost{background:transparent;border-color:#444;color:#fff}
+.sm{padding:6px 12px;font-size:.8rem;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.hero .row .btn{flex:1 1 160px}
+.chip{background:#1d1d1d;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.82rem;cursor:pointer}
+.chip:hover{border-color:var(--y)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:24px 0 14px;padding-bottom:6px}
+.tab{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:.88rem}
+.tab[aria-selected="true"]{background:var(--y);color:#0a0a0a;border-color:var(--y)}
+.h2{font-size:1.4rem;font-weight:800;margin-bottom:12px}
+.h3{font-size:1rem;font-weight:700}
+.mut{color:var(--mut);font-size:.85rem}
+.loader{text-align:center;padding:28px 0}
+.spin{width:42px;height:42px;margin:0 auto 12px;border:4px solid #2a2a2a;border-top-color:var(--y);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar{height:6px;background:#222;border-radius:9px;overflow:hidden;max-width:320px;margin:10px auto 0}
+.bar i{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;color:var(--mut);font-size:.72rem;text-transform:uppercase;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid #222;vertical-align:middle}
+.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.g{background:#10351f;color:#5ee08f}.a{background:#3a2d05;color:#ffd24d}.r{background:#3d1414;color:#ff8a8a}.b{background:#10263d;color:#7cc0ff}.n{background:#262626;color:#bbb}
+.list{list-style:none;padding:0;margin:12px 0 0}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #222;word-break:break-word}
+.list .row{flex-shrink:0}
+.score{font-size:3rem;font-weight:850;line-height:1}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700}
+details p{color:#ccc;margin-top:8px;font-size:.92rem}
+section.block{padding-top:36px;scroll-margin-top:60px}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.rates b{display:block;font-size:1.35rem;color:var(--y)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:20px 0 30px;text-align:center;color:var(--mut);font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--y);color:#000;font-weight:700;border-radius:99px;padding:8px 18px;z-index:50;white-space:nowrap}
+/* Table becomes stacked cards on phones */
+@media(max-width:640px){
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr{border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  td{border:0;padding:0}
+  td:first-child{flex:0 0 100%;font-weight:600;word-break:break-word}
+  td:last-child{margin-left:auto}
+}
+nav{flex-wrap:wrap;gap:2px 14px}
+.flinks{margin-bottom:10px}
+.adbox{margin:20px auto;text-align:center}
+.adlabel{display:block;color:#777;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.adbox ins{min-height:90px;border:1px dashed #333;border-radius:12px} /* remove the dashed border once real ads show */
+.doc{max-width:760px;margin:28px auto}
+.doc h1{margin:0 0 14px}.doc h2{font-size:1.2rem;margin:24px 0 8px}
+.doc p{margin:0 0 12px;color:#ddd}.doc ul{padding-left:20px;color:#ddd}.doc li{margin-bottom:6px}
+.doc form label{display:block;margin:10px 0 4px}.doc textarea{font:inherit;color:inherit;resize:vertical}
+.tool{max-width:760px;margin:0 auto}
+.tool .h1{font-size:clamp(1.6rem,6vw,2.4rem);text-align:center;margin:8px 0 6px}
+.tool textarea{font:inherit;color:inherit;resize:vertical;min-height:220px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats .card{text-align:center}.stats b{display:block;font-size:2rem;color:var(--y);line-height:1.2}
+.more{display:grid;gap:8px;margin:12px 0}.more .card{padding:12px 16px}.more b{color:var(--y);word-break:break-word}
+.seo h2{font-size:1.2rem;margin:24px 0 8px}.seo p{margin:0 0 12px;color:#ddd}
+.tool label{display:block;margin:10px 0 4px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">🐝 WizyBee <span>Tools</span></a>
+    <nav aria-label="Main menu">
+      <a href="index.html#home">Keyword Tool</a>
+      <a href="index.html#naira">Naira Rate</a>
+      <a href="index.html#blog">Blog</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="youtube-title-generator.html">YouTube Titles</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="tool">
+<!-- AdSense Ad Here -->
+<div class="adbox">
+  <span class="adlabel">ADVERTISEMENT</span>
+  <!-- Top Banner -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-YOUR-ADSENSE-ID-HERE" data-ad-slot="YOUR-AD-SLOT-ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <!-- When your ID and slot are in, add: <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+</div>
+<p><a href="index.html#tools">← Back to All Tools</a></p>
+<h1 class="h1">Free Word Counter Online</h1>
+<p class="mut" style="text-align:center;margin-bottom:14px">Count words and characters as you type.</p>
+<div class="card">
+  <textarea class="field" id="text" placeholder="Paste your text here..." aria-label="Your text" rows="10"></textarea>
+  <div class="stats" aria-live="polite">
+    <div class="card"><b id="words">0</b>Words</div>
+    <div class="card"><b id="chars">0</b>Characters</div>
+    <div class="card"><b id="sentences">0</b>Sentences</div>
+    <div class="card"><b id="paragraphs">0</b>Paragraphs</div>
+  </div>
+  <div class="more">
+    <div class="card">Characters without spaces: <b id="nospace">0</b></div>
+    <div class="card">Reading time: <b id="read">0 min read</b></div>
+    <div class="card">Speaking time: <b id="speak">0 min</b></div>
+    <div class="card">Longest word: <b id="longest">-</b></div>
+    <div class="card">Most used word: <b id="common">-</b></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="copyBtn" type="button">Copy Text</button>
+    <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+    <button class="btn ghost" id="dlBtn" type="button">Download TXT</button>
+  </div>
+  <p class="mut" style="margin-top:8px">Your text stays on your device. It is not uploaded or saved, so keep your own copy.</p>
+</div>
+<section class="seo"><h2>What is a word counter?</h2>
+<p>A word counter is a tool that tells you how long a piece of writing is. Paste or type your text and it counts words, characters, sentences and paragraphs while you work. If you have ever asked "how many words have I written?", this word counter online free tool answers at once, with no signup.</p>
+<h2>Why students need it</h2>
+<p>Many school tasks come with a length. A 500 words essay needs to be full enough to make its points, and a 1000 words assignment needs planning so that the introduction, body and conclusion are balanced. As a rough guide, 500 words is about one typed page with single spacing, and 1000 words is about two, depending on font and layout.</p>
+<p>Students preparing for WAEC (WASSCE) English often practise essays of at least 450 words. Always follow the number written on your own question paper. JAMB's UTME is a multiple choice computer test, so it has no essay, but JAMB candidates preparing for Post-UTME or school work can still use this tool to practise clear writing. In a handwritten exam you cannot paste your script here, so count your words per line during practice and learn how many lines you need.</p>
+<h2>Why bloggers and business owners use it</h2>
+<p>Bloggers check article length before publishing. Sellers and social media managers use the character counter to keep captions, adverts and messages within a limit. Speakers can use the speaking time to see whether a speech fits the time given.</p>
+<h2>Write better, not just longer</h2>
+<p>Do not repeat yourself to reach a number. Check the most used word, shorten long sentences and give each paragraph one main idea. Then read your work aloud once before you submit it.</p></section>
+<section class="block"><h2 class="h2">❓ FAQ</h2>
+<details><summary>Is this word counter free?</summary><p>Yes. It is free to use and needs no signup.</p></details>
+<details><summary>Do you save or see my text?</summary><p>No. The counting happens in your browser and your text is not uploaded or stored.</p></details>
+<details><summary>How are reading and speaking time worked out?</summary><p>Reading time assumes about 225 words per minute and speaking time about 130 words per minute, rounded up. Your own speed may differ.</p></details>
+<details><summary>Do spaces count as characters?</summary><p>The main character box includes spaces and line breaks. The count without spaces is shown below it.</p></details>
+</section>
+<p style="margin-top:16px"><a href="index.html#tools">← Back to All Tools</a></p>
+<!-- AdSense Ad Here -->
+<div class="adbox">
+  <span class="adlabel">ADVERTISEMENT</span>
+  <!-- Bottom Banner -->
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-YOUR-ADSENSE-ID-HERE" data-ad-slot="YOUR-AD-SLOT-ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <!-- When your ID and slot are in, add: <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+</div>
+</div>
+</main>
+<footer><div class="wrap">
+  <div class="flinks">
+    <a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a> | <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms.html">Terms</a> | <a href="disclaimer.html">Disclaimer</a> | <a href="sitemap.xml">Sitemap</a>
+  </div>
+  <p>Built by Wizybee - Free Tools for Nigerians</p>
+  <p>Email: <a href="mailto:hello@wizybee.website">hello@wizybee.website</a></p>
+  <p>© 2026 WizyBee Tools - All Rights Reserved</p>
+</div></footer>
+<div id="toast" class="hidden" role="status"></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this word counter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free to use and needs no signup."}}, {"@type": "Question", "name": "Do you save or see my text?", "acceptedAnswer": {"@type": "Answer", "text": "No. The counting happens in your browser and your text is not uploaded or stored."}}, {"@type": "Question", "name": "How are reading and speaking time worked out?", "acceptedAnswer": {"@type": "Answer", "text": "Reading time assumes about 225 words per minute and speaking time about 130 words per minute, rounded up. Your own speed may differ."}}, {"@type": "Question", "name": "Do spaces count as characters?", "acceptedAnswer": {"@type": "Answer", "text": "The main character box includes spaces and line breaks. The count without spaces is shown below it."}}]}</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+let timer;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(timer); timer = setTimeout(() => t.classList.add('hidden'), 1800); }
+async function copy(text) {
+  if (!text) return toast('Nothing to copy yet');
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select();
+    const ok = document.execCommand('copy'); a.remove();
+    if (!ok) return toast('Copy failed');
+  }
+  toast('Copied ✓');
+}
+const box = $('#text');
+const WORD = /[\p{L}\p{M}\p{N}]+(?:(?:['’\-]|(?<=\p{N})[.,](?=\p{N}))[\p{L}\p{M}\p{N}]+)*/gu;
+const SKIP = new Set('the a an and or but of to in on at for with is are was were be been am i you he she it we they this that these those as by from my your his her its our their not so if do does did has have had will would can could'.split(' '));
+const minutes = (n, wpm) => n ? Math.max(1, Math.ceil(n / wpm)) : 0;
+function update() {
+  const t = box.value, list = t.match(WORD) || [];
+  const set = (id, v) => { $('#' + id).textContent = v; };
+  set('words', list.length.toLocaleString());
+  set('chars', Array.from(t).length.toLocaleString());
+  set('nospace', Array.from(t.replace(/\s/g, '')).length.toLocaleString());
+  set('sentences', t.split(/[.!?…]+(?=["'”’)\]]*(?:\s|$))|\n+/).filter(s => /[\p{L}\p{N}]/u.test(s)).length);
+  set('paragraphs', t.split(/\n+/).filter(s => s.trim()).length);
+  set('read', minutes(list.length, 225) + ' min read');
+  set('speak', minutes(list.length, 130) + ' min');
+  set('longest', list.reduce((a, w) => w.length > a.length ? w : a, '') || '-');
+  const count = new Map();
+  list.forEach(w => { const k = w.toLowerCase(); count.set(k, (count.get(k) || 0) + 1); });
+  let entries = [...count].filter(([w]) => !SKIP.has(w) && !/^\p{N}+$/u.test(w));
+  if (!entries.length) entries = [...count];
+  const top = entries.sort((a, b) => b[1] - a[1])[0];
+  set('common', top ? `${top[0]} (${top[1]}×)` : '-');
+}
+box.addEventListener('input', update);
+$('#copyBtn').onclick = () => copy(box.value);
+$('#clearBtn').onclick = () => {
+  if (!box.value || !confirm('Clear all your text?')) return;
+  box.value = ''; update(); box.focus();
+};
+$('#dlBtn').onclick = () => {
+  if (!box.value) return toast('Type or paste some text first');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([box.value], {type: 'text/plain;charset=utf-8'}));
+  a.download = 'my-text.txt'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+update();
+})();
+</script>
+</body>
+</html>
