@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hecolister-gif.github.io/wizybee-keyword-tool/sitemap.xml
